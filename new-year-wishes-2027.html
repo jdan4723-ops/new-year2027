@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071b45" />
+  <title>สวัสดีปีใหม่ 2027 | ส่งต่อคำอวยพร</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- ฟอนต์ภาษาไทย -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- html2canvas สำหรับดาวน์โหลดการ์ดเป็นรูปภาพ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root { --navy:#071b45; --blue:#1687e8; --gold:#f7c95b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Prompt',sans-serif; background:#f4f8ff; color:#14264a; }
+    button,input,textarea,select { font:inherit; }
+    .topbar { background:linear-gradient(105deg,#061638,#0b2c66); }
+    .hero { position:relative; overflow:hidden; isolation:isolate; background:linear-gradient(135deg,#0878d9 0%,#28b5ed 48%,#a8e7ff 100%); }
+    .hero:before,.hero:after { content:""; position:absolute; border-radius:999px; filter:blur(2px); z-index:-1; }
+    .hero:before { width:340px;height:340px;right:-90px;top:-150px;background:#ffffff25; }
+    .hero:after { width:240px;height:240px;left:-90px;bottom:-150px;background:#ffffff20; }
+    .glass { background:rgba(255,255,255,.17); border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(12px); }
+    .gold-btn { background:linear-gradient(135deg,#ffe79a,#f4bd3f); color:#533800; box-shadow:0 7px 18px #9b6b2330; }
+    .gold-btn:hover { filter:brightness(1.04); transform:translateY(-1px); }
+    .snow { position:absolute; top:-15px; color:#fff; opacity:.8; pointer-events:none; animation:fall linear infinite; text-shadow:0 0 8px #fff; }
+    @keyframes fall { to { transform:translate3d(35px,110vh,0) rotate(360deg); } }
+    .twinkle { position:absolute; color:#fff; animation:twinkle 2.4s ease-in-out infinite; }
+    @keyframes twinkle { 0%,100%{opacity:.25;transform:scale(.7)} 50%{opacity:1;transform:scale(1.15)} }
+    .wish-card { position:relative; min-height:320px; border-radius:22px; overflow:hidden; box-shadow:0 12px 30px #153d7020; background:#b9e8ff; }
+    .wish-card-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .wish-card:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,#08234a30,#08234a12 45%,#06163845); pointer-events:none; }
+    .wish-content { position:relative; z-index:1; min-height:320px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; color:white; }
+    .wish-message { white-space:pre-wrap; overflow-wrap:anywhere; background:rgba(255,255,255,.88); color:#17345b; border:1px solid #ffffffa8; border-radius:16px; padding:18px 16px; text-align:center; line-height:1.8; box-shadow:0 8px 24px #06234a22; }
+    .pill { display:inline-flex; align-items:center; gap:5px; border-radius:999px; padding:6px 11px; font-size:12px; font-weight:500; background:#ffffffdf; color:#17345b; }
+    .modal-backdrop { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:14px; background:#06142dcc; backdrop-filter:blur(5px); }
+    .modal-backdrop.open { display:flex; }
+    .modal-panel { width:min(100%,620px); max-height:92vh; overflow:auto; background:white; border-radius:24px; box-shadow:0 25px 80px #00112c55; }
+    .field { width:100%; border:1px solid #d9e3f1; border-radius:12px; padding:11px 13px; outline:none; background:#fbfdff; }
+    .field:focus { border-color:#329ce8; box-shadow:0 0 0 3px #329ce822; }
+    .admin-menu { display:none; position:absolute; right:0; top:calc(100% + 10px); width:210px; background:white; color:#15305a; border:1px solid #e3eaf4; border-radius:15px; box-shadow:0 14px 35px #001b4430; overflow:hidden; z-index:30; }
+    .admin-menu.open { display:block; }
+    .admin-menu button { display:block; width:100%; text-align:left; padding:12px 15px; }
+    .admin-menu button:hover { background:#eff7ff; }
+    .section-title:after { content:""; display:block; width:54px; height:4px; border-radius:9px; background:linear-gradient(90deg,#1687e8,#f4c24e); margin-top:9px; }
+    .toast { position:fixed; left:50%; bottom:22px; transform:translate(-50%,20px); opacity:0; pointer-events:none; z-index:100; background:#10294f; color:white; border-radius:12px; padding:11px 17px; box-shadow:0 8px 24px #00132e33; transition:.25s; max-width:90vw; text-align:center; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    .muted { color:#6c7d98; }
+    @media (prefers-reduced-motion:reduce) { .snow,.twinkle { animation:none!important; } }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header class="topbar text-white sticky top-0 z-40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#" class="font-semibold text-base sm:text-xl tracking-wide">❄️ สวัสดีปีใหม่ <span class="text-amber-300">2027</span></a>
+      <div class="flex items-center gap-2 sm:gap-4">
+        <div class="hidden md:flex items-center gap-2 text-xs sm:text-sm text-blue-100">
+          <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+          <span id="connectionText">กำลังเชื่อมต่อระบบ • ทั้งหมด 0 ใบ</span>
+        </div>
+        <button id="openCreate" class="gold-btn rounded-full px-3 sm:px-5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap">✍️ เขียนอวยพรปีใหม่</button>
+        <div class="relative">
+          <button id="adminMenuBtn" class="rounded-full border border-white/30 bg-white/10 hover:bg-white/20 px-3 py-2 text-xs sm:text-sm">⚙️ <span class="hidden sm:inline">ผู้ดูแลระบบ</span> ▾</button>
+          <div id="adminMenu" class="admin-menu">
+            <button id="adminLoginMenu">🔐 เข้าสู่ระบบผู้ดูแล</button>
+            <button id="adminPanelMenu" class="hidden">🛠️ แผงควบคุม</button>
+            <button id="adminLogoutMenu" class="hidden">ออกจากระบบ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="md:hidden text-center text-[11px] text-blue-100 pb-2"><span class="inline-block w-2 h-2 rounded-full bg-green-400 animate-pulse mr-1"></span><span id="connectionTextMobile">กำลังเชื่อมต่อระบบ • ทั้งหมด 0 ใบ</span></div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero text-white">
+    <div id="snowLayer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+    <span class="twinkle text-2xl top-12 left-[12%]">✦</span><span class="twinkle text-lg top-24 right-[15%]" style="animation-delay:.8s">✧</span><span class="twinkle text-xl bottom-14 right-[28%]" style="animation-delay:1.4s">✦</span>
+    <div class="max-w-5xl mx-auto px-5 py-14 sm:py-20 text-center relative">
+      <div class="mx-auto mb-5 w-24 h-24 sm:w-28 sm:h-28 rounded-full glass flex items-center justify-center overflow-hidden shadow-xl">
+        <img id="heroLogo" src="" alt="โลโก้เว็บไซต์" class="hidden w-full h-full object-contain p-2" />
+        <span id="logoFallback" class="text-5xl">🎄</span>
+      </div>
+      <p class="uppercase tracking-[.28em] text-xs sm:text-sm text-blue-50 mb-3">A NEW BEGINNING · 2027</p>
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-semibold leading-tight drop-shadow-md">ร่วมส่งต่อคำอวยพร<br class="sm:hidden">ปีใหม่ <span class="text-amber-200">2027</span></h1>
+      <p class="mt-5 text-sm sm:text-lg text-white/90 max-w-2xl mx-auto leading-8">เริ่มต้นปีใหม่ด้วยรอยยิ้ม ส่งความสุข ความหวัง และคำอวยพรดี ๆ ให้แก่กัน</p>
+      <button id="heroCreate" class="gold-btn mt-8 rounded-full px-7 py-3 font-semibold">ส่งคำอวยพรของคุณ ✨</button>
+      <div class="mt-8 flex justify-center gap-3 text-2xl opacity-90"><span>❄️</span><span>⭐</span><span>🎁</span><span>⭐</span><span>❄️</span></div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 py-10 sm:py-14">
+    <!-- PINNED -->
+    <section id="pinnedSection" class="hidden mb-12">
+      <div class="flex items-end justify-between gap-3 mb-6">
+        <div><p class="text-xs tracking-widest text-amber-600 font-semibold">SPECIAL MESSAGE</p><h2 class="section-title text-2xl font-semibold text-[#102b55]">ข้อความปักหมุดจากผู้ดูแลระบบ</h2></div>
+        <span class="text-xs text-amber-700 bg-amber-100 rounded-full px-3 py-1">📌 PINNED</span>
+      </div>
+      <div id="pinnedGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ALL CARDS -->
+    <section>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div><p class="text-xs tracking-widest text-sky-600 font-semibold">SHARE YOUR HAPPINESS</p><h2 class="section-title text-2xl font-semibold text-[#102b55]">คำอวยพรทั้งหมด</h2></div>
+        <div class="text-sm text-slate-500">มีคำอวยพรแล้ว <strong id="totalCount" class="text-sky-700">0</strong> ใบ</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-3 sm:p-4 mb-6 flex flex-col sm:flex-row gap-3">
+        <input id="searchInput" class="field flex-1" type="search" placeholder="🔎 ค้นหาชื่อหรือคำอวยพร..." />
+        <select id="sortSelect" class="field sm:w-56"><option value="newest">ล่าสุด</option><option value="popular">ยอดนิยม (หัวใจเยอะสุด)</option></select>
+      </div>
+      <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+      <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
+        <div class="text-5xl mb-3">💌</div><p class="font-medium text-slate-700">ยังไม่มีคำอวยพรในขณะนี้</p><p class="text-sm muted mt-1">มาเป็นคนแรกที่ส่งความสุขในปี 2027 กันเถอะ</p>
+        <button class="gold-btn rounded-full px-5 py-2 mt-4 text-sm font-semibold" id="emptyCreate">เขียนคำอวยพร</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#071b45] text-blue-100 text-center px-4 py-7 text-xs sm:text-sm">
+    <p class="text-amber-200 text-lg mb-1">✦ Happy New Year 2027 ✦</p>
+    <p>ส่งต่อความสุข เริ่มต้นสิ่งดี ๆ ไปด้วยกัน</p>
+  </footer>
+
+  <!-- CREATE MODAL -->
+  <div id="createModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+    <div class="modal-panel p-5 sm:p-7">
+      <div class="flex justify-between items-start gap-3 mb-5">
+        <div><p class="text-xs text-sky-600 font-semibold tracking-widest">SEND YOUR WISH</p><h2 id="createTitle" class="text-2xl font-semibold text-[#102b55]">เขียนอวยพรปีใหม่ 🎁</h2><p class="text-sm muted mt-1">แบ่งปันข้อความดี ๆ ให้ใครสักคน</p></div>
+        <button class="closeModal text-2xl text-slate-400 hover:text-slate-700" aria-label="ปิด">×</button>
+      </div>
+      <div id="noDesignWarning" class="hidden bg-red-50 border border-red-200 text-red-700 rounded-xl p-3 text-sm mb-4">⚠️ ยังไม่สามารถส่งได้ เนื่องจากผู้ดูแลระบบยังไม่ได้อัปโหลดลายการ์ดเข้าระบบ</div>
+      <form id="wishForm" class="space-y-4">
+        <div><label class="block text-sm font-medium mb-1.5">ส่งถึงใคร <span class="text-red-500">*</span></label><input id="recipientInput" class="field" maxlength="60" value="ทุกคน" required /></div>
+        <div><label class="block text-sm font-medium mb-1.5">จากใคร (ชื่อคุณ) <span class="text-red-500">*</span></label><input id="senderInput" class="field" maxlength="60" placeholder="ใส่ชื่อของคุณ" required /></div>
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1.5"><label class="text-sm font-medium">คำอวยพรปีใหม่ <span class="text-red-500">*</span></label><button type="button" id="randomWish" class="text-xs font-medium text-sky-700 hover:text-sky-900">✨ สุ่มคำอวยพร</button></div>
+          <textarea id="messageInput" class="field min-h-32 resize-y" maxlength="300" placeholder="เขียนคำอวยพรจากใจของคุณ..." required></textarea>
+          <div class="text-right text-xs muted mt-1"><span id="charCount">0</span>/300 ตัวอักษร</div>
+        </div>
+        <button id="submitWish" type="submit" class="gold-btn w-full rounded-xl py-3 font-semibold disabled:opacity-50 disabled:cursor-not-allowed">สุ่มลายการ์ดและส่งคำอวยพร ✨</button>
+        <p class="text-[11px] text-center muted">เมื่อส่งแล้ว ข้อความของคุณจะแสดงในหน้าเว็บสาธารณะ</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN MODAL -->
+  <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-panel p-5 sm:p-7">
+      <div class="flex justify-between items-start gap-3 mb-5">
+        <div><p class="text-xs text-sky-600 font-semibold tracking-widest">ADMINISTRATION</p><h2 id="adminTitle" class="text-2xl font-semibold text-[#102b55]">โหมดผู้ดูแลระบบ</h2><p class="text-sm muted mt-1">จัดการลายการ์ด โลโก้ และข้อความอวยพร</p></div>
+        <button class="closeModal text-2xl text-slate-400" aria-label="ปิด">×</button>
+      </div>
+
+      <div id="adminLoginView">
+        <div class="bg-blue-50 text-blue-800 rounded-xl p-3 text-sm mb-4">🔐 เข้าสู่ระบบด้วยบัญชีผู้ดูแลที่สร้างไว้ใน Firebase Authentication</div>
+        <form id="adminLoginForm" class="space-y-3">
+          <div><label class="text-sm font-medium block mb-1">อีเมลผู้ดูแลระบบ</label><input id="adminEmailInput" class="field" type="email" placeholder="admin@example.com" required /></div>
+          <div><label class="text-sm font-medium block mb-1">รหัสผ่าน</label><input id="adminPasswordInput" class="field" type="password" placeholder="รหัสผ่าน Firebase Auth" required /></div>
+          <button class="w-full rounded-xl bg-[#0d3976] text-white py-3 font-semibold hover:bg-[#164c91]">เข้าสู่ระบบ</button>
+        </form>
+      </div>
+
+      <div id="adminDashboard" class="hidden space-y-6">
+        <div class="flex items-center justify-between bg-green-50 border border-green-200 rounded-xl p-3 text-sm"><span class="text-green-800">● เข้าสู่ระบบผู้ดูแลแล้ว</span><button id="logoutBtn" class="text-red-600 font-medium">ออกจากระบบ</button></div>
+        <section>
+          <h3 class="font-semibold text-[#102b55] mb-3">🖼️ จัดการลายการ์ด</h3>
+          <form id="designForm" class="flex flex-col sm:flex-row gap-2">
+            <input id="designUrlInput" class="field flex-1" type="url" placeholder="วาง URL รูปลายการ์ด (https://...)" required />
+            <button class="rounded-xl bg-sky-700 text-white px-5 py-2 font-medium">+ เพิ่มลาย</button>
+          </form>
+          <p class="text-xs muted mt-2">แนะนำรูปแนวนอนหรือสัดส่วน 4:3 และใช้ลิงก์รูปภาพโดยตรงที่เปิดได้สาธารณะ</p>
+          <div id="designList" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4"></div>
+        </section>
+        <section class="border-t border-slate-100 pt-5">
+          <h3 class="font-semibold text-[#102b55] mb-3">🌟 โลโก้ / มาสคอตเว็บไซต์</h3>
+          <form id="logoForm" class="flex gap-2">
+            <input id="logoUrlInput" class="field flex-1" type="url" placeholder="วาง URL โลโก้ https://..." />
+            <button class="rounded-xl bg-sky-700 text-white px-4 py-2 text-sm">บันทึก</button>
+          </form>
+          <p class="text-xs muted mt-2">เว้นว่างแล้วกดบันทึกเพื่อลบโลโก้</p>
+        </section>
+        <section class="border-t border-slate-100 pt-5">
+          <h3 class="font-semibold text-[#102b55] mb-3">💌 จัดการคำอวยพรทั้งหมด</h3>
+          <div id="adminPostsList" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Firebase SDK แบบ compat เพื่อให้ใช้งานในไฟล์ HTML เดียวได้ง่าย -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+  <script>
+    /************************************************************
+     * 1) ตั้งค่า Firebase ตรงนี้
+     * Firebase Console > Project settings > General > Your apps
+     * คัดลอกค่าจาก Firebase SDK snippet แล้วนำมาแทนค่าตัวอย่างด้านล่าง
+     ************************************************************/
+    const firebaseConfig = {
+      apiKey: "AIzaSyCAGxEtfRuYXhy-XwDB8h7lk55bkaZDLsQ",
+      authDomain: "new-year-wishes-2027.firebaseapp.com",
+      databaseURL: "https://new-year-wishes-2027-default-rtdb.asia-southeast1.firebasedatabase.app/",
+      projectId: "new-year-wishes-2027",
+      storageBucket: "new-year-wishes-2027.firebasestorage.app",
+      messagingSenderId: "1064205266925",
+      appId: "1:1064205266925:web:ba2417060107b542a681e4"
+    };
+
+    // อีเมลบัญชีผู้ดูแลที่สร้างไว้ใน Firebase Authentication
+    const ADMIN_EMAIL = "jdan4723@gmail.com";
+
+    // สุ่มคำอวยพรภาษาไทย 10 แบบ
+    const sampleWishes = [
+      "ขอให้ปีใหม่นี้เต็มไปด้วยรอยยิ้ม สุขภาพแข็งแรง และเรื่องราวดี ๆ ในทุกวันนะ 🎉",
+      "ขอให้ทุกความตั้งใจกลายเป็นความสำเร็จ และมีความสุขกับทุกก้าวของชีวิต 💛",
+      "ปีใหม่นี้ขอให้พบเจอแต่คนดี ๆ โอกาสดี ๆ และสิ่งที่ทำให้หัวใจพองโต ✨",
+      "ขอให้ 2027 เป็นปีที่ใจดีกับคุณ มีพลังทำสิ่งที่รัก และได้พักในวันที่เหนื่อยนะ",
+      "ขอให้สุขภาพแข็งแรง การงานราบรื่น การเรียนปัง และมีความสุขแบบคูณสิบ 🌟",
+      "เริ่มต้นปีด้วยความหวัง ใช้ชีวิตด้วยรอยยิ้ม และพบความสุขในเรื่องเล็ก ๆ ทุกวัน",
+      "ขอให้สิ่งที่เคยยากค่อย ๆ ง่ายขึ้น และสิ่งที่ฝันไว้ได้เกิดขึ้นจริงในปีนี้ 🎁",
+      "ขอให้มีเงินใช้ไม่ขาด มีเวลาพักผ่อน และมีคนรอบข้างที่คอยเติมพลังใจ",
+      "ขอให้ปีนี้เป็นปีแห่งโอกาสใหม่ ๆ ความทรงจำสวย ๆ และเสียงหัวเราะที่ไม่สิ้นสุด",
+      "ส่งความสุขให้เต็มหัวใจ ขอให้ทุกวันของปี 2027 เป็นวันที่น่าจดจำ 💙"
+    ];
+
+    const databaseReady = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("ใส่_");
+    let db = null, auth = null, currentUser = null;
+    let cardsData = {}, designsData = {}, settingsData = {};
+    let toastTimer;
+
+    const $ = id => document.getElementById(id);
+    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
+    const safeUrl = value => {
+      try { const u = new URL(value); return ["https:","http:"].includes(u.protocol) ? u.href : ""; }
+      catch { return ""; }
+    };
+    function showToast(message) {
+      $("toast").textContent = message; $("toast").classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2800);
+    }
+    function openModal(id) { $(id).classList.add("open"); document.body.style.overflow = "hidden"; }
+    function closeModals() {
+      document.querySelectorAll(".modal-backdrop").forEach(el => el.classList.remove("open"));
+      document.body.style.overflow = "";
+    }
+    document.querySelectorAll(".closeModal").forEach(btn => btn.addEventListener("click", closeModals));
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModals(); }));
+    $("openCreate").onclick = $("heroCreate").onclick = $("emptyCreate").onclick = () => openModal("createModal");
+    $("adminMenuBtn").onclick = () => $("adminMenu").classList.toggle("open");
+    document.addEventListener("click", e => { if (!e.target.closest("#adminMenuBtn") && !e.target.closest("#adminMenu")) $("adminMenu").classList.remove("open"); });
+    $("adminLoginMenu").onclick = () => { $("adminMenu").classList.remove("open"); openModal("adminModal"); };
+    $("adminPanelMenu").onclick = () => { $("adminMenu").classList.remove("open"); openModal("adminModal"); };
+    $("adminLogoutMenu").onclick = () => auth && auth.signOut();
+
+    // สร้างหิมะตกเบา ๆ
+    for (let i=0;i<32;i++) {
+      const flake = document.createElement("span");
+      flake.className = "snow"; flake.textContent = Math.random() > .5 ? "❄" : "•";
+      flake.style.left = Math.random()*100+"%";
+      flake.style.fontSize = (7+Math.random()*13)+"px";
+      flake.style.animationDuration = (9+Math.random()*15)+"s";
+      flake.style.animationDelay = (-Math.random()*20)+"s";
+      $("snowLayer").appendChild(flake);
+    }
+
+    // ตัวนับจำนวนข้อความ
+    $("messageInput").addEventListener("input", () => $("charCount").textContent = $("messageInput").value.length);
+    $("randomWish").onclick = () => {
+      $("messageInput").value = sampleWishes[Math.floor(Math.random()*sampleWishes.length)];
+      $("charCount").textContent = $("messageInput").value.length;
+    };
+    $("searchInput").addEventListener("input", renderCards);
+    $("sortSelect").addEventListener("change", renderCards);
+
+    function initFirebase() {
+      if (!databaseReady) {
+        $("connectionText").textContent = $("connectionTextMobile").textContent = "กรุณาตั้งค่า Firebase";
+        $("noDesignWarning").classList.remove("hidden"); $("submitWish").disabled = true;
+        showToast("กรุณาใส่ firebaseConfig ก่อนใช้งาน"); return;
+      }
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        db = firebase.database(); auth = firebase.auth();
+        auth.onAuthStateChanged(user => {
+          currentUser = user;
+          const isAdmin = !!user;
+          $("adminLoginView").classList.toggle("hidden", isAdmin);
+          $("adminDashboard").classList.toggle("hidden", !isAdmin);
+          $("adminLoginMenu").classList.toggle("hidden", isAdmin);
+          $("adminPanelMenu").classList.toggle("hidden", !isAdmin);
+          $("adminLogoutMenu").classList.toggle("hidden", !isAdmin);
+          if (isAdmin) renderAdmin();
+        });
+        db.ref("cards").on("value", snap => {
+          cardsData = snap.val() || {};
+          const count = Object.values(cardsData).filter(card => !card.hidden).length;
+          const label = `เชื่อมต่อระบบ Real-time แล้ว • ทั้งหมด ${count} ใบ`;
+          $("connectionText").textContent = $("connectionTextMobile").textContent = label;
+          $("totalCount").textContent = count;
+          renderCards(); renderAdminPosts();
+        }, error => showToast("อ่านข้อมูลไม่ได้: " + error.message));
+        db.ref("designs").on("value", snap => { designsData = snap.val() || {}; updateDesignAvailability(); renderDesigns(); });
+        db.ref("settings/logo").on("value", snap => {
+          settingsData.logo = snap.val() || "";
+          const url = safeUrl(settingsData.logo);
+          $("heroLogo").src = url; $("heroLogo").classList.toggle("hidden", !url);
+          $("logoFallback").classList.toggle("hidden", !!url);
+          $("logoUrlInput").value = settingsData.logo;
+        });
+        $("connectionText").textContent = $("connectionTextMobile").textContent = "เชื่อมต่อ Firebase แล้ว";
+      } catch (error) {
+        console.error(error); showToast("ตั้งค่า Firebase ไม่ถูกต้อง: " + error.message);
+      }
+    }
+
+    function updateDesignAvailability() {
+      const hasDesign = Object.keys(designsData).length > 0;
+      $("noDesignWarning").classList.toggle("hidden", hasDesign);
+      $("submitWish").disabled = !hasDesign || !db;
+    }
+
+    function cardMarkup(id, card, pinned = false) {
+      const design = designsData[card.designId] || {};
+      const bg = safeUrl(design.url || card.designUrl) || "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1200";
+      const likes = card.likes || 0;
+      const stamp = card.createdAt ? new Date(card.createdAt).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"}) : "";
+      return `<article class="wish-card" id="wish-${escapeHTML(id)}">
+        <img class="wish-card-bg" src="${escapeHTML(bg)}" alt="" crossorigin="anonymous" onerror="this.style.display='none'">
+        <div class="wish-content">
+          <div class="flex justify-between items-start gap-2"><span class="pill">ถึง: ${escapeHTML(card.to || "ทุกคน")}</span>${pinned ? '<span class="pill text-amber-800">📌 ปักหมุด</span>' : ""}</div>
+          <div class="wish-message">${escapeHTML(card.message || "")}</div>
+          <div class="flex items-end justify-between gap-2">
+            <span class="pill">จาก: ${escapeHTML(card.from || "ไม่ระบุชื่อ")}</span>
+            <span class="text-[10px] text-white/90">${stamp}</span>
+          </div>
+        </div>
+      </article>
+      <div class="flex items-center justify-between px-1 pt-2">
+        <button class="text-xs text-slate-500 hover:text-sky-700" onclick="downloadCard('${escapeHTML(id)}')">⬇️ ดาวน์โหลดการ์ด</button>
+        <button class="text-sm rounded-full bg-white border border-pink-100 px-3 py-1.5 hover:bg-pink-50" onclick="likeCard('${escapeHTML(id)}')">❤️ <span>${likes}</span></button>
+      </div>`;
+    }
+
+    function renderCards() {
+      const entries = Object.entries(cardsData).filter(([,c]) => !c.hidden);
+      const pinned = entries.filter(([,c]) => c.pinned).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+      const normal = entries.filter(([,c]) => !c.pinned);
+      const query = $("searchInput").value.trim().toLocaleLowerCase("th");
+      let filtered = normal.filter(([,c]) => `${c.to||""} ${c.from||""} ${c.message||""}`.toLocaleLowerCase("th").includes(query));
+      if ($("sortSelect").value === "popular") filtered.sort((a,b)=>(b[1].likes||0)-(a[1].likes||0));
+      else filtered.sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+      const pinnedFiltered = pinned.filter(([,c]) => `${c.to||""} ${c.from||""} ${c.message||""}`.toLocaleLowerCase("th").includes(query));
+      $("pinnedSection").classList.toggle("hidden", pinnedFiltered.length === 0);
+      $("pinnedGrid").innerHTML = pinnedFiltered.map(([id,c]) => `<div>${cardMarkup(id,c,true)}</div>`).join("");
+      $("cardsGrid").innerHTML = filtered.map(([id,c]) => `<div>${cardMarkup(id,c,false)}</div>`).join("");
+      $("emptyState").classList.toggle("hidden", filtered.length + pinnedFiltered.length > 0);
+    }
+
+    // ใช้ key ของ browser แยกผู้กดหัวใจเบื้องต้น ป้องกันกดซ้ำจากอุปกรณ์เดิม
+    function getVoterId() {
+      let id = localStorage.getItem("ny2027_voter");
+      if (!id) { id = "v" + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("ny2027_voter",id); }
+      return id;
+    }
+    window.likeCard = async id => {
+      if (!db) return showToast("ระบบยังไม่พร้อม");
+      const ref = db.ref(`likes/${id}/${getVoterId()}`);
+      try {
+        const snap = await ref.once("value");
+        if (snap.exists()) return showToast("คุณกดหัวใจให้การ์ดนี้แล้ว ❤️");
+        await ref.set(true);
+        const countSnap = await db.ref(`likes/${id}`).once("value");
+        await db.ref(`cards/${id}/likes`).set(Object.keys(countSnap.val() || {}).length);
+      } catch(e) { showToast("กดหัวใจไม่สำเร็จ: " + e.message); }
+    };
+
+    window.downloadCard = async id => {
+      const element = $("wish-"+id);
+      if (!element || !window.html2canvas) return showToast("ไม่สามารถสร้างรูปภาพได้");
+      try {
+        const canvas = await html2canvas(element,{scale:2,useCORS:true,backgroundColor:null});
+        const link = document.createElement("a"); link.download = `new-year-wish-2027-${id}.png`;
+        link.href = canvas.toDataURL("image/png"); link.click();
+      } catch(e) { console.error(e); showToast("ดาวน์โหลดไม่สำเร็จ ตรวจสอบว่า URL รูปภาพอนุญาตให้ใช้งานข้ามโดเมน (CORS)"); }
+    };
+
+    $("wishForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!db) return showToast("ระบบยังไม่ได้เชื่อมต่อ Firebase");
+      const designs = Object.entries(designsData);
+      if (!designs.length) return updateDesignAvailability();
+      const to = $("recipientInput").value.trim(), from = $("senderInput").value.trim(), message = $("messageInput").value.trim();
+      if (!to || !from || !message) return showToast("กรุณากรอกข้อมูลให้ครบ");
+      if (message.length > 300) return showToast("คำอวยพรต้องไม่เกิน 300 ตัวอักษร");
+      const [designId] = designs[Math.floor(Math.random()*designs.length)];
+      $("submitWish").disabled = true; $("submitWish").textContent = "กำลังส่งคำอวยพร...";
+      try {
+        await db.ref("cards").push({to,from,message,designId,likes:0,pinned:false,hidden:false,createdAt:firebase.database.ServerValue.TIMESTAMP});
+        $("wishForm").reset(); $("recipientInput").value = "ทุกคน"; $("charCount").textContent = "0";
+        closeModals(); showToast("ส่งคำอวยพรเรียบร้อยแล้ว 🎉");
+      } catch(error) { showToast("ส่งไม่สำเร็จ: " + error.message); }
+      finally { $("submitWish").textContent = "สุ่มลายการ์ดและส่งคำอวยพร ✨"; updateDesignAvailability(); }
+    });
+
+    $("adminLoginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!auth) return showToast("กรุณาตั้งค่า Firebase ก่อน");
+      try {
+        await auth.signInWithEmailAndPassword($("adminEmailInput").value.trim(),$("adminPasswordInput").value);
+        $("adminPasswordInput").value = ""; showToast("เข้าสู่ระบบสำเร็จ");
+      } catch(error) { showToast("เข้าสู่ระบบไม่สำเร็จ: " + error.message); }
+    });
+    $("logoutBtn").onclick = () => auth && auth.signOut().then(() => showToast("ออกจากระบบแล้ว"));
+
+    $("designForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!currentUser) return showToast("กรุณาเข้าสู่ระบบผู้ดูแล");
+      const url = safeUrl($("designUrlInput").value.trim());
+      if (!url) return showToast("กรุณาใส่ URL รูปภาพที่ถูกต้อง");
+      try { await db.ref("designs").push({url,createdAt:firebase.database.ServerValue.TIMESTAMP}); $("designUrlInput").value=""; showToast("เพิ่มลายการ์ดแล้ว"); }
+      catch(error) { showToast("เพิ่มลายไม่สำเร็จ: "+error.message); }
+    });
+    $("logoForm").addEventListener("submit", async e => {
+      e.preventDefault(); if (!currentUser) return;
+      const raw = $("logoUrlInput").value.trim();
+      if (raw && !safeUrl(raw)) return showToast("URL โลโก้ไม่ถูกต้อง");
+      try { await db.ref("settings/logo").set(raw); showToast("บันทึกโลโก้แล้ว"); }
+      catch(error) { showToast("บันทึกไม่สำเร็จ: "+error.message); }
+    });
+
+    function renderDesigns() {
+      $("designList").innerHTML = Object.entries(designsData).map(([id,d]) => `<div class="border border-slate-200 rounded-xl overflow-hidden">
+        <img src="${escapeHTML(safeUrl(d.url))}" class="w-full h-24 object-cover" alt="ลายการ์ด">
+        <div class="p-2 flex justify-between items-center gap-1"><span class="text-[10px] text-slate-500 truncate">ลายการ์ด</span><button onclick="deleteDesign('${escapeHTML(id)}')" class="text-xs text-red-600">ลบ</button></div>
+      </div>`).join("") || '<p class="text-xs muted col-span-full">ยังไม่มีลายการ์ด</p>';
+    }
+    window.deleteDesign = async id => {
+      if (!currentUser || !confirm("ต้องการลบลายการ์ดนี้หรือไม่? การ์ดเก่าที่ใช้ลายนี้อาจแสดงภาพสำรอง")) return;
+      try { await db.ref("designs/"+id).remove(); showToast("ลบลายการ์ดแล้ว"); }
+      catch(e) { showToast("ลบไม่สำเร็จ: "+e.message); }
+    };
+
+    function renderAdminPosts() {
+      if (!currentUser) return;
+      const entries = Object.entries(cardsData).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+      $("adminPostsList").innerHTML = entries.map(([id,c]) => `<div class="border border-slate-200 rounded-xl p-3">
+        <div class="flex items-start justify-between gap-2"><div class="min-w-0"><p class="font-medium text-sm truncate">${escapeHTML(c.to||"ทุกคน")} ← ${escapeHTML(c.from||"ไม่ระบุชื่อ")}</p><p class="text-xs text-slate-600 mt-1 break-words">${escapeHTML(c.message||"")}</p><p class="text-[10px] text-slate-400 mt-1">❤️ ${c.likes||0}</p></div><span class="text-[10px] ${c.hidden?'text-red-600':'text-green-700'}">${c.hidden?'ซ่อนอยู่':'แสดงอยู่'}</span></div>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button class="text-xs rounded-lg bg-amber-50 text-amber-800 px-2.5 py-1.5" onclick="togglePin('${escapeHTML(id)}',${!c.pinned})">${c.pinned?'เลิกปักหมุด':'📌 ปักหมุด'}</button>
+          <button class="text-xs rounded-lg bg-slate-100 text-slate-700 px-2.5 py-1.5" onclick="toggleHidden('${escapeHTML(id)}',${!c.hidden})">${c.hidden?'แสดงข้อความ':'ซ่อนข้อความ'}</button>
+          <button class="text-xs rounded-lg bg-blue-50 text-blue-700 px-2.5 py-1.5" onclick="editCard('${escapeHTML(id)}')">แก้ไขข้อความ</button>
+          <button class="text-xs rounded-lg bg-red-50 text-red-700 px-2.5 py-1.5" onclick="deleteCard('${escapeHTML(id)}')">ลบโพสต์</button>
+        </div>
+      </div>`).join("") || '<p class="text-sm muted">ยังไม่มีโพสต์</p>';
+    }
+    function renderAdmin() { renderDesigns(); renderAdminPosts(); }
+    window.togglePin = async (id,value) => { try { await db.ref("cards/"+id+"/pinned").set(value); } catch(e){showToast(e.message);} };
+    window.toggleHidden = async (id,value) => { try { await db.ref("cards/"+id+"/hidden").set(value); } catch(e){showToast(e.message);} };
+    window.editCard = async id => {
+      const c = cardsData[id]; if (!c) return;
+      const to = prompt("แก้ไขชื่อผู้รับ:",c.to||""); if (to===null) return;
+      const from = prompt("แก้ไขชื่อผู้ส่ง:",c.from||""); if (from===null) return;
+      const message = prompt("แก้ไขคำอวยพร (ไม่เกิน 300 ตัวอักษร):",c.message||""); if (message===null) return;
+      if (!to.trim() || !from.trim() || !message.trim() || message.length>300) return showToast("ข้อมูลไม่ถูกต้อง หรือข้อความเกิน 300 ตัวอักษร");
+      try { await db.ref("cards/"+id).update({to:to.trim(),from:from.trim(),message:message.trim()}); showToast("แก้ไขข้อความแล้ว"); }
+      catch(e){showToast("แก้ไขไม่สำเร็จ: "+e.message);}
+    };
+    window.deleteCard = async id => {
+      if (!currentUser || !confirm("ยืนยันลบโพสต์นี้?")) return;
+      try { await db.ref("cards/"+id).remove(); await db.ref("likes/"+id).remove(); showToast("ลบโพสต์แล้ว"); }
+      catch(e){showToast("ลบไม่สำเร็จ: "+e.message);}
+    };
+
+    initFirebase();
+  </script>
+</body>
+</html>

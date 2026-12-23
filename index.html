@@ -59,11 +59,11 @@
   <!-- HEADER -->
   <header class="topbar text-white sticky top-0 z-40 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <a href="#" class="font-semibold text-base sm:text-xl tracking-wide">❄️ สวัสดีปีใหม่ <span class="text-amber-300">2027</span></a>
+      <a href="#" class="font-semibold text-base sm:text-xl tracking-wide">Happy New Year <span class="text-amber-300">2027</span></a>
       <div class="flex items-center gap-2 sm:gap-4">
         <div class="hidden md:flex items-center gap-2 text-xs sm:text-sm text-blue-100">
           <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-          <span id="connectionText">มีการ์ดอวยพรทั้งหมด 0 ใบ</span>
+          <span id="connectionText">การ์ดอวยพรทั้งหมด 0 ใบ</span>
         </div>
         <button id="openCreate" class="gold-btn rounded-full px-3 sm:px-5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap">✍️ เขียนอวยพรปีใหม่</button>
         <div class="relative">
@@ -71,11 +71,12 @@
           <div id="adminMenu" class="admin-menu">
             <button id="adminLoginMenu">🔐 เข้าสู่ระบบผู้ดูแล</button>
             <button id="adminPanelMenu" class="hidden">🛠️ แผงควบคุม</button>
+            <button id="adminLogoutMenu" class="hidden">ออกจากระบบ</button>
           </div>
         </div>
       </div>
     </div>
-    <div class="md:hidden text-center text-[11px] text-blue-100 pb-2"><span class="inline-block w-2 h-2 rounded-full bg-green-400 animate-pulse mr-1"></span><span id="connectionTextMobile">มีการ์ดอวยพรทั้งหมด 0 ใบ</span></div>
+    <div class="md:hidden text-center text-[11px] text-blue-100 pb-2"><span class="inline-block w-2 h-2 rounded-full bg-green-400 animate-pulse mr-1"></span><span id="connectionTextMobile">การ์ดอวยพรทั้งหมด 0 ใบ</span></div>
   </header>
 
   <!-- HERO -->
@@ -91,6 +92,7 @@
       <h1 class="text-3xl sm:text-5xl md:text-6xl font-semibold leading-tight drop-shadow-md">ร่วมส่งต่อคำอวยพร<br class="sm:hidden">ปีใหม่ <span class="text-amber-200">2027</span></h1>
       <p class="mt-5 text-sm sm:text-lg text-white/90 max-w-2xl mx-auto leading-8">เริ่มต้นปีใหม่ด้วยรอยยิ้ม ส่งความสุข ความหวัง และคำอวยพรดี ๆ ให้แก่กัน</p>
       <button id="heroCreate" class="gold-btn mt-8 rounded-full px-7 py-3 font-semibold">ส่งคำอวยพรของคุณ ✨</button>
+      <div class="mt-8 flex justify-center gap-3 text-2xl opacity-90"><span>❄️</span><span>⭐</span><span>🎁</span><span>⭐</span><span>❄️</span></div>
     </div>
   </section>
 
@@ -143,7 +145,8 @@
           <textarea id="messageInput" class="field min-h-32 resize-y" maxlength="300" placeholder="เขียนคำอวยพรจากใจของคุณ..." required></textarea>
           <div class="text-right text-xs muted mt-1"><span id="charCount">0</span>/300 ตัวอักษร</div>
         </div>
-        <button id="submitWish" type="submit" class="gold-btn w-full rounded-xl py-3 font-semibold disabled:opacity-50 disabled:cursor-not-allowed">ส่งคำอวยพร</button>
+        <button id="submitWish" type="submit" class="gold-btn w-full rounded-xl py-3 font-semibold disabled:opacity-50 disabled:cursor-not-allowed">สุ่มลายการ์ดและส่งคำอวยพร ✨</button>
+        <p class="text-[11px] text-center muted">เมื่อส่งแล้ว ข้อความของคุณจะแสดงในหน้าเว็บสาธารณะ</p>
       </form>
     </div>
   </div>
@@ -169,19 +172,21 @@
         <div class="flex items-center justify-between bg-green-50 border border-green-200 rounded-xl p-3 text-sm"><span class="text-green-800">● เข้าสู่ระบบผู้ดูแลแล้ว</span><button id="logoutBtn" class="text-red-600 font-medium">ออกจากระบบ</button></div>
         <section>
           <h3 class="font-semibold text-[#102b55] mb-3">🖼️ จัดการลายการ์ด</h3>
-          <form id="designForm" class="flex flex-col sm:flex-row gap-2">
-            <input id="designUrlInput" class="field flex-1" type="url" placeholder="วาง URL รูปลายการ์ด (https://...)" required />
-            <button class="rounded-xl bg-sky-700 text-white px-5 py-2 font-medium">+ เพิ่มลาย</button>
+          <form id="designForm" class="flex flex-col sm:flex-row gap-2 items-start">
+            <input id="designFileInput" class="field flex-1" type="file" accept="image/*" required />
+            <button id="designUploadBtn" class="rounded-xl bg-sky-700 text-white px-5 py-2 font-medium whitespace-nowrap">+ เลือกรูปและเพิ่มลาย</button>
           </form>
+          <p class="text-xs muted mt-2">เลือกรูปภาพจากคอมพิวเตอร์หรือโทรศัพท์ได้โดยตรง รองรับ JPG, PNG และ WEBP (แนะนำไม่เกิน 5 MB)</p>
           <div id="designList" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4"></div>
         </section>
         <section class="border-t border-slate-100 pt-5">
           <h3 class="font-semibold text-[#102b55] mb-3">🌟 โลโก้ / มาสคอตเว็บไซต์</h3>
-          <form id="logoForm" class="flex gap-2">
-            <input id="logoUrlInput" class="field flex-1" type="url" placeholder="วาง URL โลโก้ https://..." />
-            <button class="rounded-xl bg-sky-700 text-white px-4 py-2 text-sm">บันทึก</button>
+          <form id="logoForm" class="flex flex-col sm:flex-row gap-2 items-start">
+            <input id="logoFileInput" class="field flex-1" type="file" accept="image/*" />
+            <button id="logoUploadBtn" class="rounded-xl bg-sky-700 text-white px-4 py-2 text-sm whitespace-nowrap">เลือกรูปและบันทึก</button>
+            <button id="removeLogoBtn" type="button" class="rounded-xl bg-red-50 text-red-700 px-4 py-2 text-sm whitespace-nowrap">ลบโลโก้</button>
           </form>
-          <p class="text-xs muted mt-2">เว้นว่างแล้วกดบันทึกเพื่อลบโลโก้</p>
+          <p class="text-xs muted mt-2">เลือกรูปโลโก้จากอุปกรณ์ได้โดยตรง รองรับ JPG, PNG และ WEBP (แนะนำไม่เกิน 5 MB)</p>
         </section>
         <section class="border-t border-slate-100 pt-5">
           <h3 class="font-semibold text-[#102b55] mb-3">💌 จัดการคำอวยพรทั้งหมด</h3>
@@ -197,6 +202,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 
   <script>
     /************************************************************
@@ -232,7 +238,7 @@
     ];
 
     const databaseReady = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("ใส่_");
-    let db = null, auth = null, currentUser = null;
+    let db = null, auth = null, storage = null, currentUser = null;
     let cardsData = {}, designsData = {}, settingsData = {};
     let toastTimer;
 
@@ -420,20 +426,69 @@
     });
     $("logoutBtn").onclick = () => auth && auth.signOut().then(() => showToast("ออกจากระบบแล้ว"));
 
+    // ตรวจสอบไฟล์รูปภาพก่อนอัปโหลดขึ้น Firebase Storage
+    function validateImageFile(file) {
+      if (!file) { showToast("กรุณาเลือกรูปภาพก่อน"); return false; }
+      if (!file.type || !file.type.startsWith("image/")) { showToast("กรุณาเลือกไฟล์รูปภาพเท่านั้น"); return false; }
+      if (file.size > 5 * 1024 * 1024) { showToast("ไฟล์มีขนาดใหญ่เกิน 5 MB"); return false; }
+      return true;
+    }
+
+    async function uploadImage(file, folder) {
+      if (!storage) throw new Error("ยังเชื่อมต่อ Firebase Storage ไม่สำเร็จ");
+      const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const path = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2)}_${cleanName}`;
+      const fileRef = storage.ref().child(path);
+      await fileRef.put(file, { contentType: file.type });
+      return { url: await fileRef.getDownloadURL(), path };
+    }
+
     $("designForm").addEventListener("submit", async e => {
       e.preventDefault();
       if (!currentUser) return showToast("กรุณาเข้าสู่ระบบผู้ดูแล");
-      const url = safeUrl($("designUrlInput").value.trim());
-      if (!url) return showToast("กรุณาใส่ URL รูปภาพที่ถูกต้อง");
-      try { await db.ref("designs").push({url,createdAt:firebase.database.ServerValue.TIMESTAMP}); $("designUrlInput").value=""; showToast("เพิ่มลายการ์ดแล้ว"); }
-      catch(error) { showToast("เพิ่มลายไม่สำเร็จ: "+error.message); }
+      const file = $("designFileInput").files[0];
+      if (!validateImageFile(file)) return;
+      const btn = $("designUploadBtn");
+      btn.disabled = true; btn.textContent = "กำลังอัปโหลด...";
+      try {
+        const uploaded = await uploadImage(file, "card-designs");
+        await db.ref("designs").push({
+          url: uploaded.url, storagePath: uploaded.path,
+          createdAt: firebase.database.ServerValue.TIMESTAMP
+        });
+        $("designForm").reset(); showToast("อัปโหลดและเพิ่มลายการ์ดเรียบร้อยแล้ว");
+      } catch(error) { showToast("เพิ่มลายไม่สำเร็จ: " + error.message); }
+      finally { btn.disabled = false; btn.textContent = "+ เลือกรูปและเพิ่มลาย"; }
     });
+
     $("logoForm").addEventListener("submit", async e => {
-      e.preventDefault(); if (!currentUser) return;
-      const raw = $("logoUrlInput").value.trim();
-      if (raw && !safeUrl(raw)) return showToast("URL โลโก้ไม่ถูกต้อง");
-      try { await db.ref("settings/logo").set(raw); showToast("บันทึกโลโก้แล้ว"); }
-      catch(error) { showToast("บันทึกไม่สำเร็จ: "+error.message); }
+      e.preventDefault();
+      if (!currentUser) return showToast("กรุณาเข้าสู่ระบบผู้ดูแล");
+      const file = $("logoFileInput").files[0];
+      if (!validateImageFile(file)) return;
+      const btn = $("logoUploadBtn");
+      btn.disabled = true; btn.textContent = "กำลังอัปโหลด...";
+      try {
+        const uploaded = await uploadImage(file, "site-logo");
+        const oldPath = (await db.ref("settings/logoStoragePath").once("value")).val();
+        await db.ref("settings").update({ logo: uploaded.url, logoStoragePath: uploaded.path });
+        if (oldPath && oldPath !== uploaded.path) {
+          try { await storage.ref().child(oldPath).delete(); } catch (_) {}
+        }
+        $("logoForm").reset(); showToast("อัปโหลดและบันทึกโลโก้เรียบร้อยแล้ว");
+      } catch(error) { showToast("บันทึกโลโก้ไม่สำเร็จ: " + error.message); }
+      finally { btn.disabled = false; btn.textContent = "เลือกรูปและบันทึก"; }
+    });
+
+    $("removeLogoBtn").addEventListener("click", async () => {
+      if (!currentUser) return showToast("กรุณาเข้าสู่ระบบผู้ดูแล");
+      if (!confirm("ต้องการลบโลโก้เว็บไซต์ใช่หรือไม่?")) return;
+      try {
+        const oldPath = (await db.ref("settings/logoStoragePath").once("value")).val();
+        await db.ref("settings").update({ logo: "", logoStoragePath: "" });
+        if (oldPath) { try { await storage.ref().child(oldPath).delete(); } catch (_) {} }
+        $("logoFileInput").value = ""; showToast("ลบโลโก้แล้ว");
+      } catch(error) { showToast("ลบโลโก้ไม่สำเร็จ: " + error.message); }
     });
 
     function renderDesigns() {
@@ -444,8 +499,14 @@
     }
     window.deleteDesign = async id => {
       if (!currentUser || !confirm("ต้องการลบลายการ์ดนี้หรือไม่? การ์ดเก่าที่ใช้ลายนี้อาจแสดงภาพสำรอง")) return;
-      try { await db.ref("designs/"+id).remove(); showToast("ลบลายการ์ดแล้ว"); }
-      catch(e) { showToast("ลบไม่สำเร็จ: "+e.message); }
+      try {
+        const design = designsData[id];
+        await db.ref("designs/"+id).remove();
+        if (design && design.storagePath && storage) {
+          try { await storage.ref().child(design.storagePath).delete(); } catch (_) {}
+        }
+        showToast("ลบลายการ์ดแล้ว");
+      } catch(e) { showToast("ลบไม่สำเร็จ: "+e.message); }
     };
 
     function renderAdminPosts() {

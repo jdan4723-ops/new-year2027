@@ -18,26 +18,106 @@
   <style>
     :root { --navy:#071b45; --blue:#1687e8; --gold:#f7c95b; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:'Prompt',sans-serif; background:#f4f8ff; color:#14264a; }
+    
+    /* 1. พื้นหลังสีฟ้าไล่เฉดแบบนุ่มนวลและมีแสงออร่าด้านบน */
+    body { 
+      margin:0; 
+      font-family:'Prompt',sans-serif; 
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.28) 0%, transparent 55%),
+        linear-gradient(180deg, #065ec2 0%, #1594e5 35%, #5cc4f7 72%, #a8e4ff 100%);
+      background-attachment: fixed;
+      min-height:100vh; 
+      color:#14264a; 
+    }
     button,input,textarea,select { font:inherit; }
-    .topbar { background:linear-gradient(105deg,#052262,#255fc4); }
-    .hero { position:relative; overflow:hidden; isolation:isolate; background:linear-gradient(135deg,#0878d9 0%,#28b5ed 48%,#a8e7ff 100%); }
-    .hero:before,.hero:after { content:""; position:absolute; border-radius:999px; filter:blur(2px); z-index:-1; }
-    .hero:before { width:340px;height:340px;right:-90px;top:-150px;background:#ffffff25; }
-    .hero:after { width:240px;height:240px;left:-90px;bottom:-150px;background:#ffffff20; }
-    .glass { background:rgba(255,255,255,.17); border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(12px); }
-    .gold-btn { background:linear-gradient(135deg,#ffe79a,#f4bd3f); color:#533800; box-shadow:0 7px 18px #9b6b2330; }
-    .gold-btn:hover { filter:brightness(1.04); transform:translateY(-1px); }
-    .snow { position:absolute; top:-15px; color:#fff; opacity:.8; pointer-events:none; animation:fall linear infinite; text-shadow:0 0 8px #fff; }
-    @keyframes fall { to { transform:translate3d(35px,110vh,0) rotate(360deg); } }
-    .twinkle { position:absolute; color:#fff; animation:twinkle 2.4s ease-in-out infinite; }
-    @keyframes twinkle { 0%,100%{opacity:.25;transform:scale(.7)} 50%{opacity:1;transform:scale(1.15)} }
-    .wish-card { position:relative; min-height:320px; border-radius:22px; overflow:hidden; box-shadow:0 12px 30px #153d7020; background:#b9e8ff; }
-    .wish-card-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-    .wish-card:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,#08234a30,#08234a12 45%,#06163845); pointer-events:none; }
+    
+    /* แถบเมนูด้านบนแบบกระจกโปร่งแสง */
+    .topbar { 
+      background:rgba(5, 34, 98, 0.85); 
+      backdrop-filter:blur(12px); 
+      border-bottom:1px solid rgba(255,255,255,0.15);
+    }
+    
+    /* เอาขอบวงกลมที่ตัดครึ่งตรง Hero ออกให้เนียนเป็นเนื้อเดียวกับพื้นหลัง */
+    .hero { position:relative; overflow:visible; isolation:isolate; background:transparent; }
+    .hero:before,.hero:after { display:none; }
+    
+    /* 2. ปุ่มสีทองมีแสงวิบวับวิ่งผ่าน (Shimmer Effect) */
+    .gold-btn { 
+      position:relative; overflow:hidden;
+      background:linear-gradient(135deg,#fff0b3,#f5be3b); 
+      color:#4a3000; 
+      box-shadow:0 8px 22px rgba(245, 190, 59, 0.4), inset 0 1px 1px rgba(255,255,255,0.8);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gold-btn:after {
+      content:""; position:absolute; top:0; left:-100%; width:60%; height:100%;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent);
+      transform:skewX(-25deg);
+      animation: shine 3.5s infinite;
+    }
+    @keyframes shine { 0%, 60% { left:-100%; } 100% { left:200%; } }
+    .gold-btn:hover { filter:brightness(1.05); transform:translateY(-2px) scale(1.02); box-shadow:0 12px 28px rgba(245, 190, 59, 0.55); }
+    
+    /* 3. หิมะตกแบบมีมิติ (ชัดและเบลอผสมกัน) */
+    #snowLayer { position:fixed !important; inset:0; overflow:hidden; pointer-events:none; z-index:20; }
+    .snow { position:absolute; top:-25px; color:#fff; opacity:.85; pointer-events:none; animation:fall linear infinite; text-shadow:0 0 10px rgba(255,255,255,0.9); }
+    .snow:nth-child(odd) { filter:blur(1px); opacity:.6; }
+    @keyframes fall { 
+      0% { transform:translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform:translate3d(25px, 52vh, 0) rotate(180deg); }
+      100% { transform:translate3d(-15px, 105vh, 0) rotate(360deg); } 
+    }
+    
+    /* ดาววิบวับ */
+    .twinkle { position:absolute; color:#fff8d6; text-shadow:0 0 12px #ffe79a; animation:twinkle 2.4s ease-in-out infinite; }
+    @keyframes twinkle { 0%,100%{opacity:.25;transform:scale(.7) rotate(0deg)} 50%{opacity:1;transform:scale(1.25) rotate(15deg)} }
+    
+    /* 4. การ์ดอวยพรลอยมีมิติ เด้งรับเมื่อเอาเมาส์ชี้ */
+    .wish-card { 
+      position:relative; min-height:320px; border-radius:24px; overflow:hidden; 
+      background:#b9e8ff; 
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 14px 32px rgba(6, 42, 92, 0.18), 0 4px 10px rgba(6, 42, 92, 0.08);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .wish-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 44px rgba(6, 42, 92, 0.26), 0 0 0 3px rgba(255, 231, 154, 0.6);
+    }
+    .wish-card-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition: transform 0.5s ease; }
+    .wish-card:hover .wish-card-bg { transform: scale(1.04); }
+    .wish-card:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,#08234a25,#08234a08 45%,#06163838); pointer-events:none; }
     .wish-content { position:relative; z-index:1; min-height:320px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; color:white; }
-    .wish-message { white-space:pre-wrap; overflow-wrap:anywhere; background:rgba(255,255,255,.88); color:#17345b; border:1px solid #ffffffa8; border-radius:16px; padding:18px 16px; text-align:center; line-height:1.8; box-shadow:0 8px 24px #06234a22; }
-    .pill { display:inline-flex; align-items:center; gap:5px; border-radius:999px; padding:6px 11px; font-size:12px; font-weight:500; background:#ffffffdf; color:#17345b; }
+    .wish-message { white-space:pre-wrap; overflow-wrap:anywhere; background:rgba(255,255,255,.92); backdrop-filter:blur(6px); color:#17345b; border:1px solid #ffffff; border-radius:18px; padding:18px 16px; text-align:center; line-height:1.8; box-shadow:0 8px 24px #06234a18; }
+    .pill { display:inline-flex; align-items:center; gap:5px; border-radius:999px; padding:6px 12px; font-size:12px; font-weight:500; background:rgba(255,255,255,.92); color:#17345b; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+    
+    /* กล่องค้นหาแบบกระจกใส */
+    #searchInput, #sortSelect { background:rgba(255,255,255,0.92); border:1px solid rgba(255,255,255,0.8); }
+    
+    /* ปรับหัวข้อและป้ายข้อความบนพื้นฟ้าให้เด่นชัด */
+    .section-title { color:#ffffff !important; text-shadow:0 2px 12px rgba(7,27,69,.28); }
+    .section-title:after { content:""; display:block; width:54px; height:4px; border-radius:9px; background:linear-gradient(90deg,#ffe79a,#f4c24e); margin-top:9px; box-shadow:0 2px 8px rgba(244,194,78,0.5); }
+    .text-amber-600, .text-sky-600 { color:#ffe79a !important; text-shadow:0 1px 6px rgba(7,27,69,0.3); }
+    .text-slate-500 { color:#ffffff !important; }
+    #totalCount { color:#ffe79a !important; font-size:1.1em; }
+    
+    /* ปรับปุ่มดาวน์โหลดใต้การ์ดให้เป็นปุ่มแคปซูลสีขาวเหมือนปุ่มหัวใจ */
+    .wish-card + div button:first-child {
+      background: rgba(255, 255, 255, 0.9);
+      color: #0f3466 !important;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(6, 35, 74, 0.1);
+      transition: all 0.2s ease;
+    }
+    .wish-card + div button:first-child:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
     .modal-backdrop { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:14px; background:#06142dcc; backdrop-filter:blur(5px); }
     .modal-backdrop.open { display:flex; }
     .modal-panel { width:min(100%,620px); max-height:92vh; overflow:auto; background:white; border-radius:24px; box-shadow:0 25px 80px #00112c55; }
@@ -47,12 +127,12 @@
     .admin-menu.open { display:block; }
     .admin-menu button { display:block; width:100%; text-align:left; padding:12px 15px; }
     .admin-menu button:hover { background:#eff7ff; }
-    .section-title:after { content:""; display:block; width:54px; height:4px; border-radius:9px; background:linear-gradient(90deg,#1687e8,#f4c24e); margin-top:9px; }
     .toast { position:fixed; left:50%; bottom:22px; transform:translate(-50%,20px); opacity:0; pointer-events:none; z-index:100; background:#10294f; color:white; border-radius:12px; padding:11px 17px; box-shadow:0 8px 24px #00132e33; transition:.25s; max-width:90vw; text-align:center; }
     .toast.show { opacity:1; transform:translate(-50%,0); }
     .muted { color:#6c7d98; }
-    @media (prefers-reduced-motion:reduce) { .snow,.twinkle { animation:none!important; } }
+    @media (prefers-reduced-motion:reduce) { .snow,.twinkle,.gold-btn:after { animation:none!important; } }
   </style>
+
 </head>
 
 <body>
@@ -70,7 +150,7 @@
           <button id="adminMenuBtn" class="rounded-full border border-white/30 bg-white/10 hover:bg-white/20 px-3 py-2 text-xs sm:text-sm">⚙️ <span class="hidden sm:inline">ผู้ดูแลระบบ</span> ▾</button>
           <div id="adminMenu" class="admin-menu">
             <button id="adminLoginMenu">🔐 เข้าสู่ระบบผู้ดูแล</button>
-            <button id="adminPanelMenu" class="hidden">🛠️ แผงควบคุม</button>
+            <button id="adminPanelMenu" style="display: none !important;">🛠️ แผงควบคุม</button>
             <button id="adminLogoutMenu" class="hidden">ออกจากระบบ</button>
           </div>
         </div>
@@ -84,7 +164,7 @@
     <div id="snowLayer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
     <span class="twinkle text-2xl top-12 left-[12%]">✦</span><span class="twinkle text-lg top-24 right-[15%]" style="animation-delay:.8s">✧</span><span class="twinkle text-xl bottom-14 right-[28%]" style="animation-delay:1.4s">✦</span>
     <div class="max-w-5xl mx-auto px-5 py-14 sm:py-20 text-center relative">
-      <div class="mx-auto mb-5 w-24 h-24 sm:w-28 sm:h-28 rounded-full glass flex items-center justify-center overflow-hidden shadow-xl">
+      <div style="display: none !important;" class="mx-auto mb-5 w-24 h-24 sm:w-28 sm:h-28 rounded-full glass flex items-center justify-center overflow-hidden shadow-xl">
         <img id="heroLogo" src="" alt="โลโก้เว็บไซต์" class="hidden w-full h-full object-contain p-2" />
         <span id="logoFallback" class="text-5xl">🎄</span>
       </div>
@@ -94,6 +174,7 @@
       <button id="heroCreate" class="gold-btn mt-8 rounded-full px-7 py-3 font-semibold">ส่งคำอวยพรของคุณ</button>
     </div>
   </section>
+
 
   <main class="max-w-7xl mx-auto px-4 py-10 sm:py-14">
     <!-- PINNED -->
@@ -218,7 +299,7 @@
     };
 
     // อีเมลบัญชีผู้ดูแลที่สร้างไว้ใน Firebase Authentication
-    const ADMIN_EMAIL = "admin@example.com";
+    const ADMIN_EMAIL = "jdan4723@gmail.com";
 
     // สุ่มคำอวยพรภาษาไทย 10 แบบ
     const sampleWishes = [
@@ -310,7 +391,7 @@
           $("totalCount").textContent = count;
           renderCards(); renderAdminPosts();
         }, error => showToast("อ่านข้อมูลไม่ได้: " + error.message));
-        db.ref("designs").on("value", snap => { designsData = snap.val() || {}; updateDesignAvailability(); renderDesigns(); });
+        db.ref("designs").on("value", snap => { designsData = snap.val() || {}; updateDesignAvailability(); renderDesigns(); renderCards();});
         db.ref("settings/logo").on("value", snap => {
           settingsData.logo = snap.val() || "";
           const url = safeUrl(settingsData.logo);
@@ -330,27 +411,39 @@
       $("submitWish").disabled = !hasDesign || !db;
     }
 
-    function cardMarkup(id, card, pinned = false) {
-      const design = designsData[card.designId] || {};
-      const bg = safeUrl(design.url || card.designUrl) || "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1200";
-      const likes = card.likes || 0;
-      const stamp = card.createdAt ? new Date(card.createdAt).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"}) : "";
-      return `<article class="wish-card" id="wish-${escapeHTML(id)}">
-        <img class="wish-card-bg" src="${escapeHTML(bg)}" alt="" crossorigin="anonymous" onerror="this.style.display='none'">
-        <div class="wish-content">
-          <div class="flex justify-between items-start gap-2"><span class="pill">ถึง: ${escapeHTML(card.to || "ทุกคน")}</span>${pinned ? '<span class="pill text-amber-800">📌 ปักหมุด</span>' : ""}</div>
-          <div class="wish-message">${escapeHTML(card.message || "")}</div>
-          <div class="flex items-end justify-between gap-2">
-            <span class="pill">จาก: ${escapeHTML(card.from || "ไม่ระบุชื่อ")}</span>
-            <span class="text-[10px] text-white/90">${stamp}</span>
-          </div>
-        </div>
-      </article>
-      <div class="flex items-center justify-between px-1 pt-2">
-        <button class="text-xs text-slate-500 hover:text-sky-700" onclick="downloadCard('${escapeHTML(id)}')">⬇️ ดาวน์โหลดการ์ด</button>
-        <button class="text-sm rounded-full bg-white border border-pink-100 px-3 py-1.5 hover:bg-pink-50" onclick="likeCard('${escapeHTML(id)}')">❤️ <span>${likes}</span></button>
-      </div>`;
-    }
+ function cardMarkup(id, card, pinned = false) {
+  const design = designsData[card.designId] || {};
+  const allDesigns = Object.values(designsData || {}).filter(d => safeUrl(d.url));
+  
+  // ใช้รูปสำรองที่ถูกต้อง ป้องกันรูปหายตอนข้อมูลยังโหลดไม่เสร็จ
+  let defaultBg = "https://unsplash.com";
+  if (allDesigns.length > 0) {
+    const hash = [...String(id)].reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    defaultBg = safeUrl(allDesigns[hash % allDesigns.length].url);
+  }
+
+  const bg = safeUrl(design.url || card.designUrl) || defaultBg;
+  const likes = card.likes || 0;
+  const stamp = card.createdAt ? new Date(card.createdAt).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"}) : "";
+  
+  return `<article class="wish-card" id="wish-${escapeHTML(id)}">
+    <img class="wish-card-bg" src="${escapeHTML(bg)}" alt="" crossorigin="anonymous" onerror="this.style.display='none'">
+    <div class="wish-content">
+      <div class="flex justify-between items-start gap-2"><span class="pill">ถึง: ${escapeHTML(card.to || "ทุกคน")}</span>${pinned ? '<span class="pill text-amber-800">📌 ปักหมุด</span>' : ""}</div>
+      <div class="wish-message">${escapeHTML(card.message || "")}</div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="pill">จาก: ${escapeHTML(card.from || "ไม่ระบุชื่อ")}</span>
+        <span class="text-[10px] text-white/90">${stamp}</span>
+      </div>
+    </div>
+  </article>
+  <div class="flex items-center justify-between px-1 pt-2">
+    <button class="text-xs text-slate-500 hover:text-sky-700" onclick="downloadCard('${escapeHTML(id)}')">⬇️ ดาวน์โหลดการ์ด</button>
+    <button class="text-sm rounded-full bg-white border border-pink-100 px-3 py-1.5 hover:bg-pink-50" onclick="likeCard('${escapeHTML(id)}')">❤️ <span>${likes}</span></button>
+  </div>`;
+}
+
+
 
     function renderCards() {
       const entries = Object.entries(cardsData).filter(([,c]) => !c.hidden);

@@ -25,7 +25,7 @@
       font-family:'Prompt',sans-serif; 
       background:
         radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.28) 0%, transparent 55%),
-        linear-gradient(180deg, #065ec2 0%, #1594e5 35%, #5cc4f7 72%, #a8e4ff 100%);
+        linear-gradient(180deg, #1e7ce8 0%, #1594e5 35%, #5cc4f7 72%, #a8e4ff 100%);
       background-attachment: fixed;
       min-height:100vh; 
       color:#14264a; 
@@ -159,14 +159,14 @@
     <div class="md:hidden text-center text-[11px] text-blue-100 pb-2"><span class="inline-block w-2 h-2 rounded-full bg-green-400 animate-pulse mr-1"></span><span id="connectionTextMobile">การ์ดอวยพร • ทั้งหมด 0 ใบ</span></div>
   </header>
 
-  <!-- HERO -->
+<!-- HERO -->
   <section class="hero text-white">
     <div id="snowLayer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
     <span class="twinkle text-2xl top-12 left-[12%]">✦</span><span class="twinkle text-lg top-24 right-[15%]" style="animation-delay:.8s">✧</span><span class="twinkle text-xl bottom-14 right-[28%]" style="animation-delay:1.4s">✦</span>
-    <div class="max-w-5xl mx-auto px-5 py-14 sm:py-20 text-center relative">
-      <div style="display: none !important;" class="mx-auto mb-5 w-24 h-24 sm:w-28 sm:h-28 rounded-full glass flex items-center justify-center overflow-hidden shadow-xl">
-        <img id="heroLogo" src="" alt="โลโก้เว็บไซต์" class="hidden w-full h-full object-contain p-2" />
-        <span id="logoFallback" class="text-5xl">🎄</span>
+    <div class="max-w-5xl mx-auto px-5 py-12 sm:py-16 text-center relative">
+      <div class="mx-auto mb-5 w-35 h-35 sm:w-48 sm:h-48 flex items-center justify-center">
+        <img id="heroLogo" src="https://ibb.coัสรูปของคุณ/logo.png" alt="โลโก้โรงพยาบาลมะเร็งอุดรธานี" class="w-full h-full object-contain drop-shadow-md" />
+        <span id="logoFallback" class="hidden text-6xl">🎄</span>
       </div>
       <p class="uppercase tracking-[.28em] text-xs sm:text-sm text-blue-50 mb-3">A NEW BEGINNING · 2027</p>
       <h1 class="text-3xl sm:text-5xl md:text-6xl font-semibold leading-tight drop-shadow-md">ร่วมส่งต่อคำอวยพร<br class="sm:hidden">ปีใหม่ <span class="text-amber-200">2027</span></h1>
@@ -181,7 +181,7 @@
     <section id="pinnedSection" class="hidden mb-12">
       <div class="flex items-end justify-between gap-3 mb-6">
         <div><p class="text-xs tracking-widest text-amber-600 font-semibold">SPECIAL MESSAGE</p><h2 class="section-title text-2xl font-semibold text-[#102b55]">ข้อความปักหมุดจากผู้ดูแลระบบ</h2></div>
-        <span class="text-xs text-amber-700 bg-amber-100 rounded-full px-3 py-1">📌 PINNED</span>
+        <span class="text-xs text-amber-700 bg-amber-100 rounded-full px-3 py-1">📌</span>
       </div>
       <div id="pinnedGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
     </section>
@@ -209,7 +209,7 @@
     <p>ส่งต่อความสุข เริ่มต้นสิ่งดี ๆ ไปด้วยกัน</p>
   </footer>
 
-  <!-- CREATE MODAL -->
+<!-- CREATE MODAL -->
   <div id="createModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="createTitle">
     <div class="modal-panel p-5 sm:p-7">
       <div class="flex justify-between items-start gap-3 mb-5">
@@ -225,11 +225,17 @@
           <textarea id="messageInput" class="field min-h-32 resize-y" maxlength="300" placeholder="เขียนคำอวยพรจากใจของคุณ..." required></textarea>
           <div class="text-right text-xs muted mt-1"><span id="charCount">0</span>/300 ตัวอักษร</div>
         </div>
-        <button id="submitWish" type="submit" class="gold-btn w-full rounded-xl py-3 font-semibold disabled:opacity-50 disabled:cursor-not-allowed">สุ่มลายการ์ดและส่งคำอวยพร ✨</button>
+        <div>
+          <label class="block text-sm font-medium mb-2">เลือกลายการ์ด <span class="text-red-500">*</span></label>
+          <div id="designPicker" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 max-h-48 overflow-y-auto p-1"></div>
+          <input type="hidden" id="selectedDesignInput" required />
+        </div>
+        <button id="submitWish" type="submit" class="gold-btn w-full rounded-xl py-3 font-semibold disabled:opacity-50 disabled:cursor-not-allowed">ส่งคำอวยพร ✨</button>
         <p class="text-[11px] text-center muted">เมื่อส่งแล้ว ข้อความของคุณจะแสดงในหน้าเว็บสาธารณะ</p>
       </form>
     </div>
   </div>
+
 
   <!-- ADMIN MODAL -->
   <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
@@ -299,7 +305,7 @@
     };
 
     // อีเมลบัญชีผู้ดูแลที่สร้างไว้ใน Firebase Authentication
-    const ADMIN_EMAIL = "jdan4723@gmail.com";
+    const ADMIN_EMAIL = "itservice@udch.go.th";
 
     // สุ่มคำอวยพรภาษาไทย 10 แบบ
     const sampleWishes = [
@@ -425,6 +431,8 @@
   const bg = safeUrl(design.url || card.designUrl) || defaultBg;
   const likes = card.likes || 0;
   const stamp = card.createdAt ? new Date(card.createdAt).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"}) : "";
+  const likedMap = JSON.parse(localStorage.getItem("likedCards2027") || "{}");
+  const isLiked = !!likedMap[id];
   
   return `<article class="wish-card" id="wish-${escapeHTML(id)}">
     <img class="wish-card-bg" src="${escapeHTML(bg)}" alt="" crossorigin="anonymous" onerror="this.style.display='none'">
@@ -439,11 +447,9 @@
   </article>
   <div class="flex items-center justify-between px-1 pt-2">
     <button class="text-xs text-slate-500 hover:text-sky-700" onclick="downloadCard('${escapeHTML(id)}')">⬇️ ดาวน์โหลดการ์ด</button>
-    <button class="text-sm rounded-full bg-white border border-pink-100 px-3 py-1.5 hover:bg-pink-50" onclick="likeCard('${escapeHTML(id)}')">❤️ <span>${likes}</span></button>
+    <button class="text-sm rounded-full px-3 py-1.5 border transition ${isLiked ? 'bg-pink-50 border-pink-300 text-pink-600 font-semibold' : 'bg-white border-pink-100 hover:bg-pink-50'}" onclick="likeCard('${escapeHTML(id)}')">${isLiked ? '❤️' : '❤️'} <span>${likes}</span></button>
   </div>`;
 }
-
-
 
     function renderCards() {
       const entries = Object.entries(cardsData).filter(([,c]) => !c.hidden);
@@ -466,16 +472,25 @@
       if (!id) { id = "v" + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("ny2027_voter",id); }
       return id;
     }
-    window.likeCard = async id => {
+      window.likeCard = async id => {
       if (!db) return showToast("ระบบยังไม่พร้อม");
       const ref = db.ref(`likes/${id}/${getVoterId()}`);
+      const likedMap = JSON.parse(localStorage.getItem("likedCards2027") || "{}");
       try {
         const snap = await ref.once("value");
-        if (snap.exists()) return showToast("คุณกดหัวใจให้การ์ดนี้แล้ว ❤️");
-        await ref.set(true);
+        if (snap.exists()) {
+          await ref.remove();
+          delete likedMap[id];
+          showToast("ยกเลิกการกดหัวใจแล้ว");
+        } else {
+          await ref.set(true);
+          likedMap[id] = true;
+          showToast("ส่งหัวใจให้การ์ดนี้แล้ว ❤️");
+        }
+        localStorage.setItem("likedCards2027", JSON.stringify(likedMap));
         const countSnap = await db.ref(`likes/${id}`).once("value");
         await db.ref(`cards/${id}/likes`).set(Object.keys(countSnap.val() || {}).length);
-      } catch(e) { showToast("กดหัวใจไม่สำเร็จ: " + e.message); }
+      } catch(e) { showToast("ดำเนินการไม่สำเร็จ: " + e.message); }
     };
 
     window.downloadCard = async id => {
@@ -488,6 +503,34 @@
       } catch(e) { console.error(e); showToast("ดาวน์โหลดไม่สำเร็จ ตรวจสอบว่า URL รูปภาพอนุญาตให้ใช้งานข้ามโดเมน (CORS)"); }
     };
 
+        function renderDesignPicker() {
+      const picker = $("designPicker");
+      if (!picker) return;
+      const entries = Object.entries(designsData || {}).filter(([, d]) => safeUrl(d.url));
+      if (entries.length === 0) {
+        picker.innerHTML = "";
+        if ($("selectedDesignInput")) $("selectedDesignInput").value = "";
+        return;
+      }
+      if (!$("selectedDesignInput").value || !designsData[$("selectedDesignInput").value]) {
+        $("selectedDesignInput").value = entries[0][0];
+      }
+      const currentSelected = $("selectedDesignInput").value;
+      picker.innerHTML = entries.map(([id, d]) => {
+        const isSelected = id === currentSelected;
+        return `<button type="button" onclick="selectCardDesign('${escapeHTML(id)}')" 
+          class="relative aspect-[4/3] rounded-xl overflow-hidden border-2 transition ${isSelected ? 'border-sky-600 ring-2 ring-sky-300 scale-[1.02]' : 'border-slate-200 opacity-80 hover:opacity-100'}">
+          <img src="${escapeHTML(safeUrl(d.url))}" alt="ลายการ์ด" class="w-full h-full object-cover" />
+          ${isSelected ? '<span class="absolute top-1 right-1 bg-sky-600 text-white text-[10px] rounded-full w-5 h-5 flex items-center justify-center shadow">✓</span>' : ''}
+        </button>`;
+      }).join("");
+    }
+
+    window.selectCardDesign = id => {
+      $("selectedDesignInput").value = id;
+      renderDesignPicker();
+    };
+
     $("wishForm").addEventListener("submit", async e => {
       e.preventDefault();
       if (!db) return showToast("ระบบยังไม่ได้เชื่อมต่อ Firebase");
@@ -496,14 +539,18 @@
       const to = $("recipientInput").value.trim(), from = $("senderInput").value.trim(), message = $("messageInput").value.trim();
       if (!to || !from || !message) return showToast("กรุณากรอกข้อมูลให้ครบ");
       if (message.length > 300) return showToast("คำอวยพรต้องไม่เกิน 300 ตัวอักษร");
-      const [designId] = designs[Math.floor(Math.random()*designs.length)];
+      
+      const designId = $("selectedDesignInput").value;
+      if (!designId || !designsData[designId]) return showToast("กรุณาเลือกลายการ์ดก่อนส่ง");
+
       $("submitWish").disabled = true; $("submitWish").textContent = "กำลังส่งคำอวยพร...";
       try {
         await db.ref("cards").push({to,from,message,designId,likes:0,pinned:false,hidden:false,createdAt:firebase.database.ServerValue.TIMESTAMP});
         $("wishForm").reset(); $("recipientInput").value = "ทุกคน"; $("charCount").textContent = "0";
+        renderDesignPicker();
         closeModals(); showToast("ส่งคำอวยพรเรียบร้อยแล้ว 🎉");
       } catch(error) { showToast("ส่งไม่สำเร็จ: " + error.message); }
-      finally { $("submitWish").textContent = "สุ่มลายการ์ดและส่งคำอวยพร ✨"; updateDesignAvailability(); }
+      finally { $("submitWish").textContent = "ส่งคำอวยพร ✨"; updateDesignAvailability(); }
     });
 
     $("adminLoginForm").addEventListener("submit", async e => {
@@ -537,6 +584,7 @@
         <img src="${escapeHTML(safeUrl(d.url))}" class="w-full h-24 object-cover" alt="ลายการ์ด">
         <div class="p-2 flex justify-between items-center gap-1"><span class="text-[10px] text-slate-500 truncate">ลายการ์ด</span><button onclick="deleteDesign('${escapeHTML(id)}')" class="text-xs text-red-600">ลบ</button></div>
       </div>`).join("") || '<p class="text-xs muted col-span-full">ยังไม่มีลายการ์ด</p>';
+      renderDesignPicker();
     }
     window.deleteDesign = async id => {
       if (!currentUser || !confirm("ต้องการลบลายการ์ดนี้หรือไม่? การ์ดเก่าที่ใช้ลายนี้อาจแสดงภาพสำรอง")) return;

@@ -380,8 +380,12 @@
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
         db = firebase.database(); auth = firebase.auth();
         auth.onAuthStateChanged(user => {
-          currentUser = user;
-          const isAdmin = !!user;
+          currentUser = user && (user.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase() ? user : null;
+          if (user && !currentUser) {
+            auth.signOut().catch(err => console.error("Sign out failed:", err));
+            showToast("บัญชีนี้ไม่มีสิทธิ์ผู้ดูแลระบบ");
+          }
+          const isAdmin = !!currentUser;
           $("adminLoginView").classList.toggle("hidden", isAdmin);
           $("adminDashboard").classList.toggle("hidden", !isAdmin);
           $("adminLoginMenu").classList.toggle("hidden", isAdmin);
@@ -595,33 +599,101 @@
     function renderAdminPosts() {
       if (!currentUser) return;
       const entries = Object.entries(cardsData).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
-      $("adminPostsList").innerHTML = entries.map(([id,c]) => `<div class="border border-slate-200 rounded-xl p-3">
-        <div class="flex items-start justify-between gap-2"><div class="min-w-0"><p class="font-medium text-sm truncate">${escapeHTML(c.to||"ทุกคน")} ← ${escapeHTML(c.from||"ไม่ระบุชื่อ")}</p><p class="text-xs text-slate-600 mt-1 break-words">${escapeHTML(c.message||"")}</p><p class="text-[10px] text-slate-400 mt-1">❤️ ${c.likes||0}</p></div><span class="text-[10px] ${c.hidden?'text-red-600':'text-green-700'}">${c.hidden?'ซ่อนอยู่':'แสดงอยู่'}</span></div>
+      $("adminPostsList").innerHTML = entries.map(([id,c]) => `<div class="border border-slate-200 rounded-xl p-3" data-post-id="${escapeHTML(id)}">
+        <div class="flex items-start justify-between gap-2"><div class="min-w-0"><p class="font-medium text-sm truncate">${escapeHTML(c.to||"ทุกคน")} ← ${escapeHTML(c.from||"ไม่ระบุชื่อ")}</p><p class="text-xs text-slate-600 mt-1 break-words">${escapeHTML(c.message||"")}</p><p class="text-[10px] text-slate-400 mt-1">❤️ ${Number(c.likes)||0}</p></div><span class="text-[10px] ${c.hidden?'text-red-600':'text-green-700'}">${c.hidden?'ซ่อนอยู่':'แสดงอยู่'}</span></div>
         <div class="flex flex-wrap gap-2 mt-3">
-          <button class="text-xs rounded-lg bg-amber-50 text-amber-800 px-2.5 py-1.5" onclick="togglePin('${escapeHTML(id)}',${!c.pinned})">${c.pinned?'เลิกปักหมุด':'📌 ปักหมุด'}</button>
-          <button class="text-xs rounded-lg bg-slate-100 text-slate-700 px-2.5 py-1.5" onclick="toggleHidden('${escapeHTML(id)}',${!c.hidden})">${c.hidden?'แสดงข้อความ':'ซ่อนข้อความ'}</button>
-          <button class="text-xs rounded-lg bg-blue-50 text-blue-700 px-2.5 py-1.5" onclick="editCard('${escapeHTML(id)}')">แก้ไขข้อความ</button>
-          <button class="text-xs rounded-lg bg-red-50 text-red-700 px-2.5 py-1.5" onclick="deleteCard('${escapeHTML(id)}')">ลบโพสต์</button>
+          <button type="button" data-action="pin" data-value="${!c.pinned}" class="text-xs rounded-lg bg-amber-50 text-amber-800 px-2.5 py-1.5">${c.pinned?'เลิกปักหมุด':'📌 ปักหมุด'}</button>
+          <button type="button" data-action="hide" data-value="${!c.hidden}" class="text-xs rounded-lg bg-slate-100 text-slate-700 px-2.5 py-1.5">${c.hidden?'แสดงข้อความ':'ซ่อนข้อความ'}</button>
+          <button type="button" data-action="edit" class="text-xs rounded-lg bg-blue-50 text-blue-700 px-2.5 py-1.5">แก้ไขข้อความ</button>
+          <button type="button" data-action="delete" class="text-xs rounded-lg bg-red-50 text-red-700 px-2.5 py-1.5">ลบโพสต์</button>
         </div>
       </div>`).join("") || '<p class="text-sm muted">ยังไม่มีโพสต์</p>';
     }
     function renderAdmin() { renderDesigns(); renderAdminPosts(); }
-    window.togglePin = async (id,value) => { try { await db.ref("cards/"+id+"/pinned").set(value); } catch(e){showToast(e.message);} };
-    window.toggleHidden = async (id,value) => { try { await db.ref("cards/"+id+"/hidden").set(value); } catch(e){showToast(e.message);} };
+    function requireAdmin() {
+      if (!db || !auth || !currentUser || (currentUser.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+        showToast("กรุณาเข้าสู่ระบบด้วยบัญชีผู้ดูแลระบบ");
+        return false;
+      }
+      return true;
+    }
+
+    window.togglePin = async (id, value) => {
+      if (!requireAdmin()) return;
+      try {
+        await db.ref("cards/" + id + "/pinned").set(Boolean(value));
+        showToast(value ? "ปักหมุดข้อความแล้ว" : "เลิกปักหมุดแล้ว");
+      } catch (e) {
+        console.error("togglePin:", e);
+        showToast("เปลี่ยนสถานะปักหมุดไม่สำเร็จ: " + (e.message || "ตรวจสอบสิทธิ์ Firebase"));
+      }
+    };
+
+    window.toggleHidden = async (id, value) => {
+      if (!requireAdmin()) return;
+      try {
+        await db.ref("cards/" + id + "/hidden").set(Boolean(value));
+        showToast(value ? "ซ่อนข้อความแล้ว" : "แสดงข้อความแล้ว");
+      } catch (e) {
+        console.error("toggleHidden:", e);
+        showToast("เปลี่ยนสถานะข้อความไม่สำเร็จ: " + (e.message || "ตรวจสอบสิทธิ์ Firebase"));
+      }
+    };
+
     window.editCard = async id => {
-      const c = cardsData[id]; if (!c) return;
-      const to = prompt("แก้ไขชื่อผู้รับ:",c.to||""); if (to===null) return;
-      const from = prompt("แก้ไขชื่อผู้ส่ง:",c.from||""); if (from===null) return;
-      const message = prompt("แก้ไขคำอวยพร (ไม่เกิน 300 ตัวอักษร):",c.message||""); if (message===null) return;
-      if (!to.trim() || !from.trim() || !message.trim() || message.length>300) return showToast("ข้อมูลไม่ถูกต้อง หรือข้อความเกิน 300 ตัวอักษร");
-      try { await db.ref("cards/"+id).update({to:to.trim(),from:from.trim(),message:message.trim()}); showToast("แก้ไขข้อความแล้ว"); }
-      catch(e){showToast("แก้ไขไม่สำเร็จ: "+e.message);}
+      if (!requireAdmin()) return;
+      const c = cardsData[id];
+      if (!c) return showToast("ไม่พบการ์ดนี้ อาจถูกลบไปแล้ว");
+      const to = prompt("แก้ไขชื่อผู้รับ:", c.to || "ทุกคน");
+      if (to === null) return;
+      const from = prompt("แก้ไขชื่อผู้ส่ง:", c.from || "");
+      if (from === null) return;
+      const message = prompt("แก้ไขคำอวยพร (ไม่เกิน 300 ตัวอักษร):", c.message || "");
+      if (message === null) return;
+
+      const cleanTo = to.trim(), cleanFrom = from.trim(), cleanMessage = message.trim();
+      if (!cleanTo || !cleanFrom || !cleanMessage || cleanTo.length > 60 || cleanFrom.length > 60 || cleanMessage.length > 300) {
+        return showToast("กรุณาตรวจสอบข้อมูล: ผู้รับ/ผู้ส่งไม่เกิน 60 ตัวอักษร และคำอวยพร 1–300 ตัวอักษร");
+      }
+      try {
+        await db.ref("cards/" + id).update({
+          to: cleanTo, from: cleanFrom, message: cleanMessage,
+          updatedAt: firebase.database.ServerValue.TIMESTAMP
+        });
+        showToast("แก้ไขข้อความเรียบร้อยแล้ว");
+      } catch (e) {
+        console.error("editCard:", e);
+        showToast("แก้ไขไม่สำเร็จ: " + (e.message || "ตรวจสอบสิทธิ์ Firebase Database Rules"));
+      }
     };
+
     window.deleteCard = async id => {
-      if (!currentUser || !confirm("ยืนยันลบโพสต์นี้?")) return;
-      try { await db.ref("cards/"+id).remove(); await db.ref("likes/"+id).remove(); showToast("ลบโพสต์แล้ว"); }
-      catch(e){showToast("ลบไม่สำเร็จ: "+e.message);}
+      if (!requireAdmin()) return;
+      if (!cardsData[id]) return showToast("ไม่พบการ์ดนี้ อาจถูกลบไปแล้ว");
+      if (!confirm("ยืนยันลบโพสต์นี้หรือไม่? การลบไม่สามารถย้อนกลับได้")) return;
+      try {
+        const updates = {};
+        updates["cards/" + id] = null;
+        updates["likes/" + id] = null;
+        await db.ref().update(updates);
+        showToast("ลบโพสต์เรียบร้อยแล้ว");
+      } catch (e) {
+        console.error("deleteCard:", e);
+        showToast("ลบไม่สำเร็จ: " + (e.message || "ตรวจสอบสิทธิ์ Firebase Database Rules"));
+      }
     };
+
+    $("adminPostsList").addEventListener("click", e => {
+      const button = e.target.closest("button[data-action]");
+      if (!button || !$("adminPostsList").contains(button)) return;
+      const post = button.closest("[data-post-id]");
+      if (!post) return;
+      const id = post.dataset.postId, action = button.dataset.action;
+      if (action === "edit") window.editCard(id);
+      else if (action === "delete") window.deleteCard(id);
+      else if (action === "pin") window.togglePin(id, button.dataset.value === "true");
+      else if (action === "hide") window.toggleHidden(id, button.dataset.value === "true");
+    });
 
     initFirebase();
   </script>
